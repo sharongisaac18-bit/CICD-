@@ -6,7 +6,11 @@ app = Flask(__name__)
 def calculate_total(prices):
     return sum(prices)
 
-
+cat >> app.py   << "EOF"
+def apply_coupon(total, code):
+    if code == "SAVE10":
+        return round(total * 0.9, 2)
+        return total                                                                              
 @app.route("/")
 def home():
     return jsonify(message="Welcome to ShopKart")
